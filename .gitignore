@@ -1,0 +1,11 @@
+node_modules/
+android/.gradle/
+android/local.properties
+android/**/build/
+android/.idea/
+.env
+.env.*
+*.jks
+*.keystore
+serviceAccount*.json
+firebase-adminsdk*.json

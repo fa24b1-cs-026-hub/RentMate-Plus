@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | RentMate+</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+<div class="layout">
+
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="index.html" class="logo">
+            <span>R+</span> RentMate<em>+</em>
+        </a>
+
+        <div class="profile">
+            <div class="avatar" id="userAvatar">U</div>
+            <div>
+                <strong id="userName">Welcome User</strong>
+                <small id="userRole">Account</small>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav id="sidebarMenu">
+            <a href="dashboard.html" class="nav-link active">▦ Dashboard</a>
+            <a href="properties.html" class="nav-link">⌂ Properties</a>
+            <a href="rent-bills.html" class="nav-link">▤ Payments & Rent</a>
+            <a href="agreements.html" class="nav-link">▧ Agreements</a>
+            <a href="maintenance.html" class="nav-link">🔧 Maintenance</a>
+            <a href="inspection.html" class="nav-link">✓ Inspections</a>
+            <a href="messages.html" class="nav-link">✉ Messages</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="role-selection.html" class="nav-link">⇄ Switch Role</a>
+            <a href="index.html" class="nav-link">↪ Back to Website</a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <span class="date-label" id="currentDate"></span>
+                <h2 id="welcomeHeading">Welcome back!</h2>
+                <p id="welcomeText">Here is your rental overview.</p>
+            </div>
+
+            <div class="top-actions">
+                <button class="notification" onclick="showNotice('You are all caught up!')">♧</button>
+                <div class="mini-avatar" id="topAvatar">U</div>
+            </div>
+        </header>
+
+        <!-- Welcome Banner -->
+        <section class="welcome-banner">
+            <div>
+                <span class="banner-label">RENTMATE+ OVERVIEW</span>
+                <h2 id="bannerHeading">Your rental life, organized.</h2>
+                <p id="bannerText">Manage everything from one simple dashboard.</p>
+            </div>
+            <div class="banner-icon" id="bannerIcon">🏡</div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats-grid" id="statsGrid"></section>
+
+        <!-- Main dashboard columns -->
+        <section class="dashboard-grid">
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3 id="activityTitle">Recent Activity</h3>
+                        <p>Your latest rental updates</p>
+                    </div>
+                    <span class="live-label">● DEMO DATA</span>
+                </div>
+
+                <div id="activityList"></div>
+            </div>
+
+            <div class="panel quick-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Quick Actions</h3>
+                        <p>Get things done faster</p>
+                    </div>
+                </div>
+
+                <div class="quick-actions" id="quickActions"></div>
+            </div>
+
+        </section>
+
+        <!-- Bottom Section -->
+        <section class="panel bottom-panel">
+            <div class="panel-heading">
+                <div>
+                    <h3 id="bottomTitle">Your Rental Overview</h3>
+                    <p id="bottomDescription">Stay updated with your rental information.</p>
+                </div>
+                <a href="properties.html" id="viewAll">View all →</a>
+            </div>
+
+            <div id="overviewContent"></div>
+        </section>
+
+        <footer>
+            © 2026 RentMate+. Smarter renting. Better living.
+        </footer>
+
+    </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="../js/dashboard.js"></script>
+
+</body>
+</html>

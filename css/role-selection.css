@@ -1,0 +1,203 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f7f2;
+    color: #172541;
+    min-height: 100vh;
+}
+
+.topbar {
+    width: 100%;
+    min-height: 75px;
+    padding: 15px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.logo {
+    color: #172541;
+    font-size: 23px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.logo span {
+    background: #19a995;
+    color: white;
+    padding: 8px;
+    border-radius: 9px;
+    margin-right: 5px;
+}
+
+.logo em {
+    color: #19a995;
+    font-style: normal;
+}
+
+.back-link {
+    color: #172541;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.main-container {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 55px 25px 35px;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.eyebrow {
+    color: #19a995;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.heading h1 {
+    font-size: 36px;
+    margin: 15px 0;
+    color: #172541;
+}
+
+.heading h1 span {
+    color: #19a995;
+}
+
+.heading p {
+    color: #777;
+    font-size: 15px;
+}
+
+/* LANDLORD AND TENANT BOXES */
+.role-container {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: center;
+    align-items: stretch;
+    gap: 28px;
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+.role-card {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    width: 50%;
+    min-width: 0;
+    max-width: 460px;
+    padding: 32px;
+    background: #ffffff;
+    border: 2px solid #e7e9ed;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(23, 37, 65, 0.07);
+    transition: 0.25s ease;
+}
+
+.role-card:hover {
+    transform: translateY(-5px);
+    border-color: #19a995;
+    box-shadow: 0 12px 30px rgba(23, 37, 65, 0.12);
+}
+
+.role-card.selected {
+    border-color: #19a995;
+    background: #f5fffc;
+}
+
+.role-icon {
+    font-size: 42px;
+    margin-bottom: 18px;
+}
+
+.role-tag {
+    color: #19a995;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.role-card h2 {
+    font-size: 25px;
+    margin-bottom: 13px;
+    color: #172541;
+}
+
+.role-card p {
+    color: #6c7280;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.role-card ul {
+    list-style: none;
+    margin-bottom: 25px;
+    flex-grow: 1;
+}
+
+.role-card li {
+    color: #424b5c;
+    font-size: 14px;
+    margin-bottom: 13px;
+}
+
+.select-btn {
+    width: 100%;
+    padding: 14px 18px;
+    border: none;
+    border-radius: 9px;
+    background: #19a995;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.select-btn:hover {
+    background: #138a79;
+}
+
+.bottom-note {
+    text-align: center;
+    margin-top: 30px;
+    color: #777;
+    font-size: 13px;
+}
+
+/* MOBILE SCREEN */
+@media screen and (max-width: 650px) {
+    .role-container {
+        flex-direction: column !important;
+        align-items: center;
+    }
+
+    .role-card {
+        width: 100%;
+        max-width: 460px;
+    }
+
+    .heading h1 {
+        font-size: 27px;
+    }
+
+    .main-container {
+        padding: 35px 18px;
+    }
+}

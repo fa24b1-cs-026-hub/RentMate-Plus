@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inspections | RentMate+</title>
+<link rel="stylesheet" href="../css/properties.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<a href="../index.html" class="logo"><span>R+</span> RentMate<em>+</em></a>
+<nav>
+<a href="dashboard.html" class="nav-link">▦ Dashboard</a>
+<a href="../properties.html" class="nav-link">⌂ Properties</a>
+<a href="rent-bills.html" class="nav-link">▤ Payments & Rent</a>
+<a href="agreements.html" class="nav-link">▧ Agreements</a>
+<a href="maintenance.html" class="nav-link">🔧 Maintenance</a>
+<a href="inspection.html" class="nav-link active">✓ Inspections</a>
+<a href="messages.html" class="nav-link">✉ Messages</a>
+<a href="role-selection.html" class="nav-link">⇄ Switch Role</a>
+<a href="../index.html" class="nav-link">↪ Back to Website</a>
+</nav>
+</aside>
+<main class="main-content">
+<header class="topbar">
+<div><h1>Inspections</h1><p>Your inspections records.</p></div>
+<div class="user-badge" id="userRole"></div>
+</header>
+<section class="properties-section">
+<div class="section-heading"><h2>All Records</h2><button class="add-btn" id="addBtn">+ Add New</button></div>
+<div class="property-grid" id="list"></div>
+</section>
+<footer>© 2026 RentMate+</footer>
+</main>
+</div>
+<div class="modal" id="modal">
+<div class="modal-content">
+<div class="modal-heading"><h2>Add New</h2><button class="close-btn" id="closeBtn">×</button></div>
+<form id="form">
+<div id="fields"></div>
+<div class="form-actions"><button type="submit" class="save-btn">Save</button></div>
+</form>
+</div>
+</div>
+<script src="../js/storage.js"></script>
+<script>startPage({"key": "inspections", "icon": "📋", "fields": [["property", "Property", "text"], ["notes", "Notes", "text"], ["date", "Inspection Date", "date"]], "add": ["Landlord"], "update": ["Landlord"], "status": ["Scheduled", "Completed"]});</script>
+</body>
+</html>
