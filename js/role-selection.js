@@ -1,15 +1,9 @@
-document.addEventListener("DOMContentLoaded", function () {
+const $ = id => document.getElementById(id);
 
-    function goToDashboard(role) {
-        localStorage.setItem("rentmateRole", role);
-        window.location.assign("dashboard.html");
-    }
+function choose(role) {
+    localStorage.setItem("rentmateRole", role);
+    window.location.replace("dashboard.html");
+}
 
-    document.getElementById("landlordBtn").addEventListener("click", function () {
-        goToDashboard("Landlord");
-    });
-
-    document.getElementById("tenantBtn").addEventListener("click", function () {
-        goToDashboard("Tenant");
-    });
-});
+$("landlordBtn").addEventListener("click", () => choose("Landlord"));
+$("tenantBtn").addEventListener("click", () => choose("Tenant"));

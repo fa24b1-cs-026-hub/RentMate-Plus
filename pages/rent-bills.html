@@ -20,12 +20,14 @@
 <a href="messages.html" class="nav-link">✉ Messages</a>
 <a href="role-selection.html" class="nav-link">⇄ Switch Role</a>
 <a href="../index.html" class="nav-link">↪ Back to Website</a>
+    <a href="#" class="nav-link" data-logout>⎋ Log Out</a>
 </nav>
 </aside>
 <main class="main-content">
 <header class="topbar">
 <div><h1>Payments & Rent</h1><p>Your payments & rent records.</p></div>
 <div class="user-badge" id="userRole"></div>
+<div class="user-email" data-user-email></div>
 </header>
 <section class="properties-section">
 <div class="section-heading"><h2>All Records</h2><button class="add-btn" id="addBtn">+ Add New</button></div>
@@ -45,5 +47,6 @@
 </div>
 <script src="../js/storage.js"></script>
 <script>startPage({"key": "payments", "icon": "💳", "fields": [["title", "Bill (Rent, Electricity, Gas)", "text"], ["amount", "Amount (Rs.)", "number"], ["date", "Due Date", "date"]], "add": ["Landlord"], "update": ["Landlord"], "status": ["Unpaid", "Paid"]});</script>
+<script type="module" src="../js/auth.js"></script>
 </body>
 </html>

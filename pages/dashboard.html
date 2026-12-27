@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,10 +10,9 @@
 
 <div class="layout">
 
-
     <!-- Sidebar -->
     <aside class="sidebar">
-        <a href="index.html" class="logo">
+        <a href="../index.html" class="logo">
             <span>R+</span> RentMate<em>+</em>
         </a>
 
@@ -23,6 +21,7 @@
             <div>
                 <strong id="userName">Welcome User</strong>
                 <small id="userRole">Account</small>
+                <small data-user-email></small>
             </div>
         </div>
 
@@ -36,11 +35,12 @@
             <a href="maintenance.html" class="nav-link">🔧 Maintenance</a>
             <a href="inspection.html" class="nav-link">✓ Inspections</a>
             <a href="messages.html" class="nav-link">✉ Messages</a>
-        </nav>
+            <a href="#" class="nav-link" data-logout>⎋ Log Out</a>
+</nav>
 
         <div class="sidebar-bottom">
             <a href="role-selection.html" class="nav-link">⇄ Switch Role</a>
-            <a href="index.html" class="nav-link">↪ Back to Website</a>
+            <a href="../index.html" class="nav-link">↪ Back to Website</a>
         </div>
     </aside>
 
@@ -125,5 +125,6 @@
 
 <script src="../js/dashboard.js"></script>
 
+<script type="module" src="../js/auth.js"></script>
 </body>
 </html>

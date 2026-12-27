@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<style>
+    .login-wrapper {
+        grid-template-columns: 1fr;
+        max-width: 640px;
+    }
+    .login-card {
+        max-width: 100%;
+    }
+</style>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | RentMate+</title>
+    <link rel="stylesheet" href="../css/login.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <a href="../index.html" class="brand">
+            <span class="brand-icon">R+</span>
+            <span>RentMate<span class="plus">+</span></span>
+        </a>
+        <a href="login.html" class="back-home">← Back to Login</a>
+    </header>
+
+    <main class="login-wrapper">
+        <section class="form-panel">
+            <div class="login-card">
+
+                <div class="form-heading">
+                    <span class="small-label">NEW ACCOUNT</span>
+                    <h2>Create your account</h2>
+                    <p>Fill in the details below.</p>
+                </div>
+
+                <form id="signupForm" novalidate>
+                    <div class="form-group">
+                        <label for="fullName">Full name</label>
+                        <div class="input-box">
+                            <input type="text" id="fullName" placeholder="Your full name">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone number</label>
+                        <div class="input-box">
+                            <input type="tel" id="phone" placeholder="03001234567">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email address</label>
+                        <div class="input-box">
+                            <input type="email" id="email" placeholder="example@email.com">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-box">
+                            <input type="password" id="password" placeholder="At least 8 characters">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm password</label>
+                        <div class="input-box">
+                            <input type="password" id="confirmPassword" placeholder="Type password again">
+                        </div>
+                    </div>
+
+                    <p id="formMessage" class="form-message"></p>
+
+                    <button type="submit" class="login-btn">Create Account</button>
+                </form>
+
+                <p class="signup-text">
+                    Already have an account? <a href="login.html">Log In</a>
+                </p>
+
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="../js/signup.js"></script>
+</body>
+</html>

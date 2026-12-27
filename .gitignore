@@ -9,3 +9,5 @@ android/.idea/
 *.keystore
 serviceAccount*.json
 firebase-adminsdk*.json
+
+.firebase/

@@ -1,10 +1,9 @@
 function startPage(cfg) {
     const role = localStorage.getItem("rentmateRole") || "Tenant";
-    const canAdd = cfg.add.includes(role), canUpdate = cfg.update.includes(role);
+    const canAdd = true, canUpdate = true;
     const key = "rentmate_" + cfg.key;
     const $ = id => document.getElementById(id);
     let items = [];
-    try { items = JSON.parse(localStorage.getItem(key)) || []; } catch (e) {}
     const safe = v => String(v).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 
     $("userRole").textContent = role;
@@ -13,10 +12,7 @@ function startPage(cfg) {
         `<label>${label}</label><input id="${name}" type="${type}" ${type === "number" ? 'min="1"' : ""} required>`).join("");
 
     let upload = () => {};
-    if (!localStorage.getItem(key) || localStorage.getItem(key) === "[]") {
-        items = [samples[cfg.key]];
-        localStorage.setItem(key, JSON.stringify(items));
-    }
+
     function save() {
         localStorage.setItem(key, JSON.stringify(items));
         upload();
@@ -34,7 +30,7 @@ function startPage(cfg) {
                     ${canUpdate ? `<button class="edit-btn" data-toggle="${i}">Change status</button>` : ""}
                     ${canAdd ? `<button class="delete-btn" data-delete="${i}">Delete</button>` : ""}
                 </div>
-            </div>`).join("") : "<p>No records yet.</p>";
+            </div>`).join("") : "<p>No records yet. Click + Add New to start.</p>";
     }
     $("list").onclick = e => {
         const { toggle, delete: del } = e.target.dataset;
@@ -78,15 +74,11 @@ function startPage(cfg) {
                 return;
             }
             const ref = doc(getFirestore(app), "users", user.uid, "data", cfg.key);
-            const send = () => setDoc(ref, { items }).catch(e => alert("Save nahi hua: " + e.code));
+            const send = () => setDoc(ref, { items }).catch(e => alert("Could not save: " + e.code));
             const saved = await getDoc(ref);
-            if (saved.exists()) {
-                items = saved.data().items;
-                localStorage.setItem(key, JSON.stringify(items));
-                show();
-            } else {
-                await send();
-            }
+            items = saved.exists() ? saved.data().items : [];
+            localStorage.setItem(key, JSON.stringify(items));
+            show();
             upload = send;
             addBtn.disabled = false;
             list.style.pointerEvents = "";
@@ -95,11 +87,3 @@ function startPage(cfg) {
         }
     }
 }
-
-const samples = {
-    payments: { title: "Rent", amount: "25000", date: "2027-01-05", status: "Unpaid" },
-    agreements: { property: "Apartment 02", tenant: "Ali Khan", date: "2027-12-31", status: "Signed" },
-    maintenance: { property: "Apartment 02", problem: "Kitchen tap leakage", date: "2026-12-15", status: "Pending" },
-    inspections: { property: "Apartment 02", notes: "Routine check", date: "2026-12-22", status: "Scheduled" },
-    messages: { subject: "Rent reminder", message: "January rent is due on 5th.", status: "Unread" }
-};

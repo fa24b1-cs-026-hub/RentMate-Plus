@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,6 +20,7 @@
             <div>
                 <strong id="userName">Welcome User</strong>
                 <small id="userRole">Account</small>
+                <small data-user-email></small>
             </div>
         </div>
 
@@ -34,7 +34,8 @@
     <a href="pages/maintenance.html" class="nav-link">🔧 Maintenance</a>
     <a href="pages/inspection.html" class="nav-link">✓ Inspections</a>
     <a href="pages/messages.html" class="nav-link">✉ Messages</a>
-        </nav>
+            <a href="#" class="nav-link" data-logout>⎋ Log Out</a>
+</nav>
 
         <div class="sidebar-bottom">
             <a href="role-selection.html" class="nav-link">⇄ Switch Role</a>
@@ -212,5 +213,6 @@
 <script src="js/properties.js"></script>
 <script type="module" src="js/properties-cloud.js"></script>
 
+<script type="module" src="js/auth.js"></script>
 </body>
 </html>

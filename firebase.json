@@ -1,0 +1,16 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "android/**",
+      "www/**",
+      "public/**",
+      "package.json",
+      "package-lock.json",
+      "capacitor.config.json"
+    ]
+  }
+}
